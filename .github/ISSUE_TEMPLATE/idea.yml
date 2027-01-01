@@ -1,0 +1,9 @@
+name: Idea
+description: Something you would like MetroYatra to have
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and how would it help you?
+    validations:
+      required: true

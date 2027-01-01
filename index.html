@@ -1,177 +1,536 @@
-  <!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MetroYatra – Metro Route Finder For Indian Cities</title>
-
-  <!-- Favicon -->
-  <link rel="icon" href="screenshots/metroyatra-favicon.ico" />
-  
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #ffffff;
-      color: #222;
-    }
-
-    /* Header */
-    .hero {
-      background: #ff7a00;
-      color: #fff;
-      padding: 60px 20px;
-      text-align: center;
-    }
-
-    .hero img {
-      width: 120px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: 42px;
-      margin: 0;
-      font-weight: 700;
-    }
-
-    .hero p {
-      font-size: 20px;
-      margin-top: 10px;
-      opacity: 0.95;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 12px 28px;
-      background: #ffffff;
-      color: #ff7a00;
-      font-size: 18px;
-      font-weight: bold;
-      border-radius: 6px;
-      text-decoration: none;
-    }
-
-    /* Sections */
-    .section {
-      padding: 50px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .section h2 {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 20px;
-      font-weight: 700;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-top: 30px;
-    }
-
-    .feature-box {
-      padding: 20px;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      background: #fafafa;
-    }
-
-    .feature-box h3 {
-      margin-top: 0;
-      font-size: 20px;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      padding: 20px;
-      background: #f5f5f5;
-      margin-top: 40px;
-      font-size: 14px;
-      color: #333;
-    }
-
-    a {
-      color: #ff7a00;
-      text-decoration: none;
-    }
-  </style>
-</head>
-
-<body>
-
-  <!-- Hero Section -->
-  <div class="hero">
-    <img src="screenshots/metroyatra_logo.jpg" alt="MetroYatra Logo" />
-    <h1>MetroYatra</h1>
-    <p>Your Complete Metro Route Finder For Indian Cities</p>
-    <a class="btn-primary" href="https://metroyatra.com" target="_blank">Open MetroYatra</a>
-  </div>
-
-  <!-- About Section -->
-  <div class="section">
-    <h2>What Is MetroYatra?</h2>
-    <p>
-      MetroYatra is a fast, accurate, and easy-to-use metro route planning service designed for India’s expanding metro networks.
-      It helps commuters explore the best routes, platform information, gate details, and travel time estimates with ease.
-    </p>
-  </div>
-
-  <!-- Features Section -->
-  <div class="section">
-    <h2>Key Features</h2>
-    <div class="features-grid">
-
-      <div class="feature-box">
-        <h3>Smart Route Finding</h3>
-        <p>Find the fastest, shortest, and most efficient metro routes between stations.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MetroYatra: Metro Routes, Fares and City Buses in India</title>
+    <meta
+      name="description"
+      content="MetroYatra is a free trip planner for India's metro networks and city buses, in English and Hindi."
+    />
+    <meta property="og:title" content="MetroYatra: Metro Routes, Fares and City Buses in India" />
+    <meta
+      property="og:description"
+      content="MetroYatra is a free trip planner for India's metro networks and city buses, in English and Hindi."
+    />
+    <meta property="og:image" content="https://divyaprakashdev.github.io/metroyatra-public/screenshots/banner.png" />
+    <meta property="og:url" content="https://divyaprakashdev.github.io/metroyatra-public/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="screenshots/metroyatra-favicon.ico" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --brand: #6b21a8;
+        --line: #dddde5;
+      }
+      body {
+        margin: 0;
+        font-family: "Noto Sans", system-ui, sans-serif;
+        line-height: 1.6;
+        background: #f8f8fc;
+        color: #15151f;
+      }
+      a {
+        color: var(--brand);
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      ul,
+      ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 44px);
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+      h2 {
+        margin: 56px 0 16px;
+        color: var(--brand);
+        font-size: 26px;
+        line-height: 1.3;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      header {
+        background: var(--brand);
+        color: #fff;
+      }
+      .intro {
+        padding-block: 24px 48px;
+        text-align: center;
+      }
+      .intro p {
+        max-width: 620px;
+        margin: 12px auto 24px;
+        font-size: 18px;
+      }
+      .intro a {
+        display: inline-block;
+        margin: 4px;
+        padding: 12px 24px;
+        border: 2px solid #fff;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .intro a:first-of-type {
+        background: #fff;
+        color: var(--brand);
+      }
+      .numbers {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 32px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .numbers strong {
+        color: var(--brand);
+        font-size: 20px;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 24px 40px;
+      }
+      .steps {
+        display: grid;
+        gap: 8px;
+        padding-left: 24px;
+        list-style: decimal;
+      }
+      .phones {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 4px 4px 16px;
+        scroll-snap-type: x proximity;
+      }
+      .phones figure {
+        flex: 0 0 230px;
+        scroll-snap-align: start;
+        text-align: center;
+      }
+      .phones img,
+      .wide {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .phones figcaption {
+        margin-top: 8px;
+      }
+      .places {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .places a {
+        display: block;
+        height: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        text-decoration: none;
+      }
+      .places a:hover {
+        border-color: var(--brand);
+      }
+      .places span {
+        display: block;
+        color: #62626f;
+        font-size: 14px;
+      }
+      details {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      details p {
+        margin-top: 6px;
+      }
+      footer {
+        margin-top: 64px;
+        padding-block: 24px;
+        border-top: 1px solid var(--line);
+        text-align: center;
+        font-size: 15px;
+      }
+      @media (max-width: 600px) {
+        .places {
+          grid-template-columns: 1fr 1fr;
+        }
+        .places a {
+          padding: 8px 10px;
+        }
+      }
+      footer p + p {
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap"><img src="screenshots/banner.png" alt="MetroYatra" width="1600" height="720" /></div>
+      <div class="wrap intro">
+        <h1>Plan your metro and bus trip in India</h1>
+        <p>
+          Pick two stations and see the route, where to change, the fare and how long it takes. It is free, and you do
+          not need an account.
+        </p>
+        <a href="https://metroyatra.com">Open MetroYatra</a>
+        <a href="https://metroyatra.com/hi" lang="hi">हिन्दी में खोलें</a>
       </div>
-
-      <div class="feature-box">
-        <h3>Platform Information</h3>
-        <p>Know boarding platforms, interchange levels, and transfer paths instantly.</p>
+    </header>
+    <main class="wrap">
+      <ul class="numbers">
+        <li><strong>23</strong> metro networks</li>
+        <li><strong>890</strong> metro stations</li>
+        <li><strong>103,000+</strong> metro routes</li>
+        <li><strong>7</strong> bus cities</li>
+        <li><strong>5,820</strong> buses</li>
+        <li><strong>18</strong> travel guides</li>
+      </ul>
+      <h2>What you can do</h2>
+      <ul class="features">
+        <li>
+          <h3>Plan a metro trip</h3>
+          <p>Compare the fastest route and the one with the fewest changes, with platforms and a street map.</p>
+        </li>
+        <li>
+          <h3>Know the fare first</h3>
+          <p>Token and smart card fares for any trip, and how each city works them out.</p>
+        </li>
+        <li>
+          <h3>Check the times</h3>
+          <p>First and last trains, how often they come, and the travel time.</p>
+        </li>
+        <li>
+          <h3>Find your way at a station</h3>
+          <p>Which gate leads where, platforms, lifts, escalators and parking.</p>
+        </li>
+        <li>
+          <h3>Take a city bus</h3>
+          <p>Every stop and time of a bus, and a route finder that compares it with the metro.</p>
+        </li>
+        <li>
+          <h3>Plan a day out</h3>
+          <p>Travel guides with the nearest metro station for every place.</p>
+        </li>
+      </ul>
+      <h2>Plan a trip in three steps</h2>
+      <ol class="steps">
+        <li>Choose your city or metro network.</li>
+        <li>Select the station you start from and the one you go to.</li>
+        <li>Get the route with the changes, the platforms, the fare and the travel time.</li>
+      </ol>
+      <h2>See it on a phone</h2>
+      <div class="phones" tabindex="0" role="region" aria-label="Screenshots on a phone">
+        <figure>
+          <img
+            src="screenshots/phone-route.png"
+            alt="A metro route on a phone"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+          <figcaption>Metro route</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="screenshots/phone-route-map.png"
+            alt="The same route on a street map"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+          <figcaption>Route on a map</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="screenshots/phone-gates.png"
+            alt="Gates of Rajiv Chowk station"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+          <figcaption>Station gates</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="screenshots/phone-bus-finder.png"
+            alt="A bus trip in Ahmedabad"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+          <figcaption>Bus route finder</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/phone-bus.png" alt="Stops of Delhi bus 764" width="780" height="1688" loading="lazy" />
+          <figcaption>City bus</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="screenshots/phone-guide.png"
+            alt="Places to visit in Agra"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+          <figcaption>Travel guide</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="screenshots/phone-hindi.png"
+            alt="Rajiv Chowk station in Hindi"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+          <figcaption>In Hindi</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="screenshots/phone-dark.png"
+            alt="Delhi Metro in dark mode"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+          <figcaption>Dark mode</figcaption>
+        </figure>
       </div>
-
-      <div class="feature-box">
-        <h3>Gate Details</h3>
-        <p>Exit gate numbers with nearby landmarks for smoother station navigation.</p>
+      <h2>Metro networks</h2>
+      <ul class="places">
+        <li>
+          <a href="https://metroyatra.com/agra-metro"><strong>Agra Metro</strong><span>6 stations, since 2024</span></a>
+        </li>
+        <li>
+          <a href="https://metroyatra.com/ahmedabad-metro"
+            ><strong>Ahmedabad Metro</strong><span>54 stations, since 2019</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/bengaluru-metro"
+            ><strong>Bengaluru Metro</strong><span>88 stations, since 2011</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/bhopal-metro"
+            ><strong>Bhopal Metro</strong><span>8 stations, since 2025</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/chennai-metro"
+            ><strong>Chennai Metro</strong><span>51 stations, since 2015</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/delhi-metro"
+            ><strong>Delhi Metro</strong><span>275 stations, since 2002</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/delhi-meerut-rrts"
+            ><strong>Delhi–Meerut Namo Bharat</strong><span>23 stations, since 2023</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/gurugram-rapid-metro"
+            ><strong>Gurugram Rapid Metro</strong><span>11 stations, since 2013</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/hyderabad-metro"
+            ><strong>Hyderabad Metro</strong><span>57 stations, since 2017</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/indore-metro"
+            ><strong>Indore Metro</strong><span>16 stations, since 2025</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/jaipur-metro"
+            ><strong>Jaipur Metro</strong><span>11 stations, since 2015</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/kanpur-metro"
+            ><strong>Kanpur Metro</strong><span>14 stations, since 2021</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/kochi-metro"
+            ><strong>Kochi Metro</strong><span>25 stations, since 2017</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/kochi-water-metro"
+            ><strong>Kochi Water Metro</strong><span>10 terminals, since 2023</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/kolkata-metro"
+            ><strong>Kolkata Metro</strong><span>55 stations, since 1984</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/lucknow-metro"
+            ><strong>Lucknow Metro</strong><span>21 stations, since 2017</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/meerut-metro"
+            ><strong>Meerut Metro</strong><span>12 stations, since 2026</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/mumbai-metro"
+            ><strong>Mumbai Metro</strong><span>77 stations, since 2014</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/nagpur-metro"
+            ><strong>Nagpur Metro</strong><span>37 stations, since 2019</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/navi-mumbai-metro"
+            ><strong>Navi Mumbai Metro</strong><span>11 stations, since 2023</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/noida-greater-noida-metro"
+            ><strong>Noida–Greater Noida Metro</strong><span>21 stations, since 2019</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/patna-metro"
+            ><strong>Patna Metro</strong><span>5 stations, since 2025</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/pune-metro"
+            ><strong>Pune Metro</strong><span>46 stations, since 2022</span></a
+          >
+        </li>
+      </ul>
+      <h2>City buses</h2>
+      <ul class="places">
+        <li>
+          <a href="https://metroyatra.com/ahmedabad-bus"
+            ><strong>Ahmedabad Buses</strong><span>AMTS, BRTS: 223 bus numbers</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/bengaluru-bus"
+            ><strong>Bengaluru Buses</strong><span>BMTC: 1,918 bus numbers</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/chennai-bus"
+            ><strong>Chennai Buses</strong><span>MTC: 657 bus numbers</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/delhi-bus"
+            ><strong>Delhi Buses</strong><span>DTC, Cluster, DEVI: 1,294 bus numbers</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/hyderabad-bus"
+            ><strong>Hyderabad Buses</strong><span>TGSRTC: 748 bus numbers</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/mumbai-bus"
+            ><strong>Mumbai Buses</strong><span>BEST, TMT, NMMT, VVMT: 635 bus numbers</span></a
+          >
+        </li>
+        <li>
+          <a href="https://metroyatra.com/pune-bus"><strong>Pune Buses</strong><span>PMPML: 345 bus numbers</span></a>
+        </li>
+      </ul>
+      <h2>Metro lines that open next</h2>
+      <a href="https://metroyatra.com/upcoming-metro-lines"
+        ><img
+          class="wide"
+          src="screenshots/upcoming-lines.png"
+          alt="Upcoming metro lines in India, with the month each one is expected"
+          width="1600"
+          height="1075"
+          loading="lazy"
+      /></a>
+      <h2>Questions</h2>
+      <details>
+        <summary>Is MetroYatra free?</summary>
+        <p>Yes. You do not need an account, and there is nothing to pay.</p>
+      </details>
+      <details>
+        <summary>Is it an official metro website?</summary>
+        <p>No. MetroYatra is independent. It is not run by any metro or bus company.</p>
+      </details>
+      <details>
+        <summary>Can I buy a ticket on it?</summary>
+        <p>
+          No. It shows the fare and the route. Buy the ticket at the station, or from the metro's own app or website.
+        </p>
+      </details>
+      <details>
+        <summary>Where does the information come from?</summary>
+        <p>
+          From the metro companies and public bus data. The
+          <a href="https://metroyatra.com/credits">credits page</a> lists the sources.
+        </p>
+      </details>
+      <details>
+        <summary>Are the times live?</summary>
+        <p>No. Metro and bus times come from the timetable. Buses can run late in traffic.</p>
+      </details>
+      <details>
+        <summary>Does it work in Hindi?</summary>
+        <p>Yes. Open the <a href="https://metroyatra.com/hi">Hindi website</a>, or press HI at the top of any page.</p>
+      </details>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>
+          <a href="https://metroyatra.com">metroyatra.com</a> ·
+          <a href="mailto:support@metroyatra.com">support@metroyatra.com</a> ·
+          <a href="https://www.instagram.com/metroyatraapp">Instagram</a> ·
+          <a href="https://linkedin.com/company/metroyatra">LinkedIn</a>
+        </p>
+        <p>MetroYatra is independent and is not part of any metro or bus company. Numbers are from 1 January 2027.</p>
       </div>
-
-      <div class="feature-box">
-        <h3>Travel Time Estimates</h3>
-        <p>Route duration including interchanges and walking time.</p>
-      </div>
-
-      <div class="feature-box">
-        <h3>Multiple Route Options</h3>
-        <p>Choose options with fewer interchanges or shortest walking distance.</p>
-      </div>
-
-      <div class="feature-box">
-        <h3>SEO-Friendly Route URLs</h3>
-        <p>Clean, shareable link formats for each metro route.</p>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Supported Networks -->
-  <div class="section">
-    <h2>Supported Metro Networks</h2>
-    <p style="text-align:center;">
-      Delhi Metro • Mumbai Metro • Namma Metro • Hyderabad Metro • Kolkata Metro • Noida Metro • Navi Mumbai Metro • Ahmedabad Metro • Lucknow Metro • Kanpur Metro • Patna Metro
-    </p>
-  </div>
-
-  <!-- Footer -->
-  <div class="footer">
-    © 2025 MetroYatra · Documentation & Branding Repository · <a href="https://metroyatra.com">Visit Website</a>
-  </div>
-
-</body>
+    </footer>
+  </body>
 </html>
