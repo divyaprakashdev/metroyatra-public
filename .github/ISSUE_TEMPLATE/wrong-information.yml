@@ -1,0 +1,26 @@
+name: Wrong or old information
+description: A fare, time, gate, platform, station or bus that is not right on metroyatra.com
+body:
+  - type: input
+    id: place
+    attributes:
+      label: City and station, route or bus
+      placeholder: Delhi, Rajiv Chowk
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what is right?
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Address of the page
+      placeholder: https://metroyatra.com/delhi-metro
+  - type: input
+    id: source
+    attributes:
+      label: Where did you see the right information?
+      placeholder: A board at the station, or the metro's website
